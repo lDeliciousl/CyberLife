@@ -114,8 +114,8 @@
             "type": "scene",
             "characters": [
                 {
-                    "sprite": "assets/characters/ilyas.png",
-                    "altSprite": "assets/characters/ilyas_speaking.png",
+                    "sprite": "assets/characters/relative.png",
+                    "altSprite": "assets/characters/relative_speaking.png",
                     "position": "right",
                     "role": "guest",
                     "zoom": 1.2,
@@ -306,8 +306,8 @@
             "type": "scene",
             "characters": [
                 {
-                    "sprite": "assets/characters/ilyas.png",
-                    "altSprite": "assets/characters/ilyas_speaking.png",
+                    "sprite": "assets/characters/relative.png",
+                    "altSprite": "assets/characters/relative_speaking.png",
                     "position": "right",
                     "role": "guest",
                     "zoom": 1.2,
