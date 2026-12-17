@@ -104,12 +104,14 @@ h2 { margin-bottom: 1rem; }
     border: 2px solid #0f3460;
     border-radius: 12px;
     padding: clamp(0.7rem, 2vw, 1.2rem) clamp(0.9rem, 2.5vw, 1.4rem);
+    max-height: 52%;
+    overflow-y: auto;
     cursor: pointer;
 }
 .vn-speaker {
     color: #e94560;
     font-weight: bold;
-    font-size: clamp(0.95rem, 3vw, 1.15rem);
+    font-size: clamp(0.95rem, min(3vw, 2vh), 1.15rem);
     margin-bottom: 0.4rem;
     min-height: 1.2em;
 }
@@ -117,7 +119,7 @@ h2 { margin-bottom: 1rem; }
     line-height: 1.5;
     min-height: 3em;
     white-space: pre-wrap;
-    font-size: clamp(1rem, 4.2vw, 1.2rem);
+    font-size: clamp(1rem, min(4.2vw, 3vh), 1.2rem);
 }
 .vn-dialogue.hint {
     border-color: #4a90d9;
@@ -145,6 +147,8 @@ h2 { margin-bottom: 1rem; }
     transform: translate(-50%, -50%);
     display: flex; flex-direction: column; gap: 0.7rem;
     width: min(560px, 90%);
+    max-height: 85%;
+    overflow-y: auto;
     z-index: 5;
 }
 .vn-choice {
@@ -155,7 +159,7 @@ h2 { margin-bottom: 1rem; }
     cursor: pointer;
     text-align: left;
     color: #eee;
-    font-size: clamp(1rem, 3.8vw, 1.15rem);
+    font-size: clamp(1rem, min(3.8vw, 3vh), 1.15rem);
     transition: background 0.2s, border-color 0.2s;
 }
 .vn-choice:hover { background: #0f3460; border-color: #e94560; }
@@ -206,6 +210,10 @@ h2 { margin-bottom: 1rem; }
 
 @media (max-width: 700px) {
     .vn-character { height: 65%; }
+    .vn-dialogue { padding: 0.55rem 0.8rem; }
+    .vn-speaker { margin-bottom: 0.2rem; }
+    .vn-text { min-height: 2em; }
+    .vn-hint { margin-top: 0.2rem; }
     .hud { padding: 0.4rem 0.6rem; font-size: 0.85rem; }
     h1 { font-size: 2rem; }
     .screen { padding: 1rem; }
