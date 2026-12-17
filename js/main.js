@@ -12,12 +12,12 @@ function showScreen(id) {
 }
 
 async function loadDaysIndex() {
-    const res = await fetch('content/days.json');
+    const res = await fetch('content/days.json?v=' + Date.now());
     return res.json();
 }
 
 async function loadDay(dayId) {
-    const res = await fetch(`content/${dayId}.json`);
+    const res = await fetch(`content/${dayId}.json?v=` + Date.now());
     return res.json();
 }
 
