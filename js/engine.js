@@ -91,7 +91,7 @@ const VN = (() => {
         } else if (!n.hint) {
             const guests = el.characters.querySelectorAll('img[data-role]:not([data-role=""])');
             if (guests.length) {
-                guests.forEach(exitCharacter);
+                guests.forEach(lateralExit);
                 el.characters.querySelectorAll('.vn-character')
                     .forEach(i => i.dataset.pos = 'center');
             }
@@ -160,6 +160,9 @@ const VN = (() => {
                 // по центру — просто мгновенная подмена без анимации
                 instantPositions.add(pos);
                 img.remove();
+            } else if (img.dataset.role) {
+                // NPC (инструктор, гости) уезжают вправо за край сцены
+                lateralExit(img);
             } else {
                 exitCharacter(img);
             }
