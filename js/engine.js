@@ -121,12 +121,43 @@ const VN = (() => {
         img.style.transform = '';
     }
 
+    function lateralExit(img) {
+        // «Конвейер»: персонаж уезжает влево за край сцены
+        if (img.dataset.exiting) return;
+        img.dataset.exiting = '1';
+        img.style.opacity = '0';
+        img.style.transform = 'translateX(-50%) translateX(-60vw)';
+        img._exitTimer = setTimeout(() => img.remove(), 450);
+    }
+
+    function lateralEnter(img) {
+        // новый персонаж въезжает слева на освободившееся место
+        img.style.opacity = '0';
+        img.style.transform = 'translateX(-50%) translateX(-60vw)';
+        void img.offsetHeight;
+        img.style.opacity = '';
+        img.style.transform = '';
+    }
+
     function renderCharacters(chars) {
         // Удаляем только тех, кого нет в новом составе — остальные не пересоздаём,
         // чтобы картинки не мигали при смене сцен
         const wanted = new Set(chars.map(c => c.sprite));
+        const lateralPositions = new Set();
         [...el.characters.children].forEach(img => {
-            if (!wanted.has(img.dataset.sprite)) exitCharacter(img);
+            if (wanted.has(img.dataset.sprite)) return;
+            const pos = img.dataset.pos || 'center';
+            // если на этой позиции появляется новый персонаж — меняемся «конвейером»
+            const replacement = chars.find(c =>
+                (c.position || 'center') === pos &&
+                c.sprite !== img.dataset.sprite &&
+                !el.characters.querySelector(`img[data-sprite="${c.sprite}"]`));
+            if (replacement) {
+                lateralPositions.add(pos);
+                lateralExit(img);
+            } else {
+                exitCharacter(img);
+            }
         });
 
         for (const c of chars) {
@@ -157,7 +188,10 @@ const VN = (() => {
                 : '';
             img.style.opacity = c.hidden ? '0' : '';
             img.style.transform = '';
-            if (isNew && !c.hidden) enterCharacter(img);
+            if (isNew && !c.hidden) {
+                if (lateralPositions.has(c.position || 'center')) lateralEnter(img);
+                else enterCharacter(img);
+            }
             el.characters.appendChild(img); // порядок как в массиве characters
         }
     }
