@@ -93,20 +93,26 @@ h2 { margin-bottom: 1rem; }
 
 .vn-dialogue {
     position: absolute;
-    left: 5%; right: 5%; bottom: 3%;
+    left: 4%; right: 4%; bottom: 2%;
     background: rgba(10, 10, 25, 0.92);
     border: 2px solid #0f3460;
     border-radius: 12px;
-    padding: 1rem 1.2rem;
+    padding: clamp(0.7rem, 2vw, 1.2rem) clamp(0.9rem, 2.5vw, 1.4rem);
     cursor: pointer;
 }
 .vn-speaker {
     color: #e94560;
     font-weight: bold;
+    font-size: clamp(0.95rem, 3vw, 1.15rem);
     margin-bottom: 0.4rem;
     min-height: 1.2em;
 }
-.vn-text { line-height: 1.5; min-height: 3em; white-space: pre-wrap; font-size: 1.15rem; }
+.vn-text {
+    line-height: 1.5;
+    min-height: 3em;
+    white-space: pre-wrap;
+    font-size: clamp(1rem, 4.2vw, 1.2rem);
+}
 .vn-dialogue.hint {
     border-color: #4a90d9;
     background: rgba(10, 25, 47, 0.94);
@@ -120,7 +126,12 @@ h2 { margin-bottom: 1rem; }
     color: #4a90d9;
     margin-bottom: 0.3rem;
 }
-.vn-hint { text-align: right; font-size: 0.8rem; color: #888; margin-top: 0.4rem; }
+.vn-hint {
+    text-align: right;
+    font-size: clamp(0.75rem, 2.5vw, 0.9rem);
+    color: #888;
+    margin-top: 0.4rem;
+}
 
 .vn-choices {
     position: absolute;
@@ -138,7 +149,7 @@ h2 { margin-bottom: 1rem; }
     cursor: pointer;
     text-align: left;
     color: #eee;
-    font-size: 1.1rem;
+    font-size: clamp(1rem, 3.8vw, 1.15rem);
     transition: background 0.2s, border-color 0.2s;
 }
 .vn-choice:hover { background: #0f3460; border-color: #e94560; }
@@ -189,4 +200,7 @@ h2 { margin-bottom: 1rem; }
 @media (max-width: 700px) {
     .vn-stage { aspect-ratio: 4 / 3; }
     .vn-character { height: 65%; }
+    .hud { padding: 0.4rem 0.6rem; font-size: 0.85rem; }
+    h1 { font-size: 2rem; }
+    .screen { padding: 1rem; }
 }

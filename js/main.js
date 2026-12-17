@@ -42,6 +42,19 @@ async function init() {
     document.getElementById('btn-start').onclick = () => startDay(days[0].id);
     document.getElementById('btn-days').onclick = () => showScreen('screen-days');
     document.getElementById('btn-quit').onclick = () => showScreen('screen-days');
+
+    const fsBtn = document.getElementById('btn-fullscreen');
+    if (!document.documentElement.requestFullscreen) {
+        fsBtn.style.display = 'none'; // iOS Safari не поддерживает Fullscreen API
+    } else {
+        fsBtn.onclick = () => {
+            if (document.fullscreenElement) document.exitFullscreen();
+            else document.documentElement.requestFullscreen();
+        };
+        document.addEventListener('fullscreenchange', () => {
+            fsBtn.textContent = document.fullscreenElement ? '✕' : '⛶';
+        });
+    }
     document.querySelectorAll('.btn-back').forEach(b =>
         b.onclick = () => showScreen(b.dataset.screen));
 }
