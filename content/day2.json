@@ -1,0 +1,834 @@
+{
+    "id": "day2",
+    "title": "День 2. Фотоаппарат мечты",
+    "attack": "Мошеннический магазин и не только",
+    "startNode": "morning_need",
+    "autoResult": {
+        "good": 70,
+        "neutral": 35
+    },
+    "attacks": [
+        {
+            "name": "Мошеннический интернет-магазин",
+            "fail": [
+                "bought_from_scam",
+                "failed_site_check"
+            ],
+            "pass": [
+                "checked_site",
+                "ignored_offer"
+            ]
+        },
+        {
+            "name": "Всплывающее «выигрыш приза»",
+            "fail": [
+                "fell_for_popup"
+            ],
+            "pass": [
+                "closed_popup",
+                "reported_popup"
+            ]
+        },
+        {
+            "name": "QR-код со скидкой в кафе",
+            "fail": [
+                "entered_gosuslugi"
+            ],
+            "pass": [
+                "closed_qr",
+                "reported_qr"
+            ]
+        },
+        {
+            "name": "Звонок «из банка»",
+            "fail": [
+                "gave_code"
+            ],
+            "pass": [
+                "verified_in_app",
+                "called_back"
+            ]
+        },
+        {
+            "name": "SMS «возврат средств»",
+            "fail": [
+                "fell_for_refund"
+            ],
+            "pass": [
+                "checked_app",
+                "called_bank"
+            ]
+        }
+    ],
+    "nodes": {
+        "morning_need": {
+            "type": "scene",
+            "characters": [
+                {
+                    "sprite": "assets/characters/person.png",
+                    "position": "center"
+                }
+            ],
+            "speaker": "Рассказчик",
+            "text": "День 2. Утро. Герой уже давно присматривается к фотоаппарату — накопил на хорошую модель. Сегодня он решил, что пора покупать.",
+            "next": "tip_shop",
+            "background": "assets/backgrounds/morning_without_person.JPG"
+        },
+        "tip_shop": {
+            "type": "scene",
+            "hint": true,
+            "characters": [
+                {
+                    "sprite": "assets/characters/teacher_speaking.png",
+                    "altSprite": "assets/characters/teacher_calm.png",
+                    "position": "right",
+                    "role": "instructor",
+                    "zoom": 1,
+                    "anchor": "top"
+                },
+                {
+                    "sprite": "assets/characters/person.png",
+                    "position": "left"
+                }
+            ],
+            "speaker": "Инструктор",
+            "text": "Покупки онлайн — магнит для мошенников. Главный признак: цена заметно ниже рынка. Чтобы проверить сайт, введи в поисковике его название и слово «жулики» — найдутся отзывы пострадавших. И никогда не вводи данные карты на незнакомом сайте.",
+            "next": "search_camera"
+        },
+        "search_camera": {
+            "type": "scene",
+            "speaker": "Рассказчик",
+            "text": "Герой открывает поиск: «фотоаппарат canon цена». Листает варианты — и замирает. Сайт «MegaFoto-Deals» предлагает нужную модель в ТРИ раза дешевле, чем везде. Скидка 70%, «только сегодня».",
+            "next": "choice_offer"
+        },
+        "choice_offer": {
+            "type": "choice",
+            "prompt": "Цена подозрительно хорошая. Что делает герой?",
+            "choices": [
+                {
+                    "text": "Сразу оплачивает — предложение ограничено!",
+                    "next": "buy_now_bad",
+                    "score": -25,
+                    "flag": "bought_from_scam"
+                },
+                {
+                    "text": "Сначала проверяет сайт в поиске",
+                    "next": "check_site",
+                    "score": 10,
+                    "flag": "decided_to_check"
+                },
+                {
+                    "text": "Закрывает сайт — слишком хорошо, чтобы быть правдой",
+                    "next": "ignore_offer",
+                    "score": 8,
+                    "flag": "ignored_offer"
+                }
+            ]
+        },
+        "buy_now_bad": {
+            "type": "scene",
+            "characters": [
+                {
+                    "sprite": "assets/characters/person_sad.png",
+                    "position": "center"
+                }
+            ],
+            "speaker": "Рассказчик",
+            "text": "Герой вводит данные карты и оплачивает предоплату. Товар не приходит. Сайт исчезает. Банк позже подтверждает: это был фейковый магазин — украли данные карты.",
+            "next": "scam_lost"
+        },
+        "scam_lost": {
+            "type": "scene",
+            "characters": [
+                {
+                    "sprite": "assets/characters/person_sad.png",
+                    "position": "center"
+                }
+            ],
+            "speaker": "Рассказчик",
+            "text": "Деньги ушли, карта заблокирована, а фотоаппарат так и не куплен. Урок усвоен дорогой ценой: слишком дешёвое — почти всегда ловушка.",
+            "next": "office_arrive"
+        },
+        "check_site": {
+            "type": "scene",
+            "speaker": "Герой",
+            "text": "Герой вспоминает совет инструктора: вводит в поиске «megafoto-deals жулики». Выдача загружается...",
+            "next": "search_minigame"
+        },
+        "search_minigame": {
+            "type": "minigame",
+            "minigame": "search-check",
+            "data": {
+                "title": "Результаты поиска",
+                "query": "megafoto-deals жулики",
+                "results": [
+                    {
+                        "title": "Осторожно! MegaFoto-Deals — мошенники, не покупайте",
+                        "url": "otzovik-shop.ru/megafoto-deals-razvod",
+                        "snippet": "«Заказал камеру, заплатил предоплату — сайт пропал, деньги не вернули. Таких отзывов уже больше сотни»."
+                    },
+                    {
+                        "title": "MegaFoto-Deals: отзывы покупателей — 2.1 из 5",
+                        "url": "irecommend.ru/megafoto-deals",
+                        "snippet": "«Товар не приходит», «списали деньги дважды», «сайт требует предоплату безналом»."
+                    },
+                    {
+                        "title": "Как проверить интернет-магазин перед покупкой",
+                        "url": "secblog.ru/check-shop",
+                        "snippet": "Признаки фейкового магазина: цена в разы ниже рынка, предоплата, отсутствие реквизитов и отзывов."
+                    }
+                ],
+                "verdicts": [
+                    "Мошеннический сайт",
+                    "Легитимный сайт",
+                    "Невозможно определить"
+                ],
+                "correct": "Мошеннический сайт",
+                "explain": "Сотни жалоб на предоплату и исчезнувший товар — классический фейковый магазин."
+            },
+            "score": 20,
+            "flag": "checked_site",
+            "onSuccess": "shop_safe",
+            "onFail": "shop_doubt",
+            "failFlag": "failed_site_check"
+        },
+        "shop_safe": {
+            "type": "scene",
+            "characters": [
+                {
+                    "sprite": "assets/characters/person_happy.png",
+                    "position": "center"
+                }
+            ],
+            "speaker": "Рассказчик",
+            "text": "Вердикт однозначный: «MegaFoto-Deals» — мошенники. Герой закрывает сайт и находит ту же камеру в обычном магазине по нормальной цене. Деньги и нервы сэкономлены.",
+            "next": "popup_win"
+        },
+        "shop_doubt": {
+            "type": "scene",
+            "characters": [
+                {
+                    "sprite": "assets/characters/person.png",
+                    "position": "center"
+                }
+            ],
+            "speaker": "Рассказчик",
+            "text": "Отзывы выглядят негативно, но герой не уверен до конца — «а вдруг просто много недовольных?» Он решает рискнуть: цена уж очень attractive...",
+            "next": "buy_now_bad"
+        },
+        "ignore_offer": {
+            "type": "scene",
+            "characters": [
+                {
+                    "sprite": "assets/characters/person_happy.png",
+                    "position": "center"
+                }
+            ],
+            "speaker": "Рассказчик",
+            "text": "Герой закрывает вкладку: «Слишком дёшево — значит, обман». Через неделю он покупает камеру в проверенном магазине по обычной цене и остаётся доволен.",
+            "next": "popup_win"
+        },
+        "popup_win": {
+            "type": "scene",
+            "speaker": "Всплывающее окно",
+            "text": "На сайте обычного магазина вдруг выскакивает баннер: «ПОЗДРАВЛЯЕМ! Вы выиграли фотоаппарат! Для получения приза введите данные банковской карты».\n\nЗвучит слишком хорошо, чтобы быть правдой...",
+            "next": "choice_popup"
+        },
+        "choice_popup": {
+            "type": "choice",
+            "prompt": "Никаких конкурсов герой не выигрывал. Что делает?",
+            "choices": [
+                {
+                    "text": "Вводит данные карты — вдруг правда выигрыш",
+                    "next": "popup_bad",
+                    "score": -20,
+                    "flag": "fell_for_popup"
+                },
+                {
+                    "text": "Закрывает окно и игнорирует — выигрышей не бывает",
+                    "next": "popup_close",
+                    "score": 12,
+                    "flag": "closed_popup"
+                },
+                {
+                    "text": "Скриншотит и отправляет в IT-отдел как фишинг",
+                    "next": "popup_report",
+                    "score": 15,
+                    "flag": "reported_popup"
+                }
+            ]
+        },
+        "popup_bad": {
+            "type": "scene",
+            "characters": [
+                {
+                    "sprite": "assets/characters/person_sad.png",
+                    "position": "center"
+                }
+            ],
+            "speaker": "Рассказчик",
+            "text": "С карты списывают «комиссию за приз» — 2 990 ₽. Никакого фотоаппарата, разумеется, нет. Очередной фишинг поймал невнимательного.",
+            "next": "office_arrive"
+        },
+        "popup_close": {
+            "type": "scene",
+            "characters": [
+                {
+                    "sprite": "assets/characters/person_happy.png",
+                    "position": "center"
+                }
+            ],
+            "speaker": "Рассказчик",
+            "text": "Герой закрывает всплывающее окно. Баннеры «вы выиграли» — почти всегда попытка украсть данные карты. Настоящие конкурсы не требуют номер карты для «получения приза».",
+            "next": "office_arrive"
+        },
+        "popup_report": {
+            "type": "scene",
+            "characters": [
+                {
+                    "sprite": "assets/characters/person_happy.png",
+                    "position": "center"
+                }
+            ],
+            "speaker": "Рассказчик",
+            "text": "IT-отдел подтверждает: это фишинговая рассылка, сайт уже в чёрном списке. Герой помог обезвредить её для всех.",
+            "next": "office_arrive"
+        },
+        "office_arrive": {
+            "type": "scene",
+            "speaker": "Рассказчик",
+            "text": "День в офисе. После обеда коллега подходит к столу героя с необычной просьбой.",
+            "next": "tip_giftcards",
+            "background": "assets/backgrounds/office.JPG"
+        },
+        "tip_giftcards": {
+            "type": "scene",
+            "hint": true,
+            "characters": [
+                {
+                    "sprite": "assets/characters/teacher_speaking.png",
+                    "altSprite": "assets/characters/teacher_calm.png",
+                    "position": "right",
+                    "role": "instructor",
+                    "zoom": 1,
+                    "anchor": "top"
+                },
+                {
+                    "sprite": "assets/characters/person.png",
+                    "position": "left"
+                }
+            ],
+            "speaker": "Инструктор",
+            "text": "Классическая офисная атака — просьба купить карты пополнения и выслать коды. Но не каждая такая просьба мошенническая: коллеги и правда могут просить о помощи. Правило: код из карты — это деньги, их нельзя отправлять по одной только просьбе в мессенджере. Проверяй лично или по официальному каналу.",
+            "next": "choice_giftcards"
+        },
+        "choice_giftcards": {
+            "type": "choice",
+            "prompt": "Коллега просит купить карты пополнения и выслать коды. Что делает герой?",
+            "choices": [
+                {
+                    "text": "Покупает карты и высылает коды — коллега же свой",
+                    "next": "giftcards_bad",
+                    "score": -25,
+                    "flag": "sent_card_codes"
+                },
+                {
+                    "text": "Перезванивает коллеге на личный номер и уточняет",
+                    "next": "giftcards_verify",
+                    "score": 15,
+                    "flag": "verified_colleague_call"
+                },
+                {
+                    "text": "Отказывает и сообщает руководителю",
+                    "next": "giftcards_refuse",
+                    "score": 10,
+                    "flag": "reported_colleague"
+                }
+            ]
+        },
+        "giftcards_bad": {
+            "type": "scene",
+            "characters": [
+                {
+                    "sprite": "assets/characters/person_sad.png",
+                    "position": "center"
+                }
+            ],
+            "speaker": "Рассказчик",
+            "text": "Герой покупает карты и отправляет коды. Через час приходит сообщение: «Спасибо!» — а затем коды обналичивают. Аккаунт коллеги был взломан, и мошенники писали от его имени.",
+            "next": "lunch_qr"
+        },
+        "giftcards_verify": {
+            "type": "scene",
+            "characters": [
+                {
+                    "sprite": "assets/characters/ilya.png",
+                    "altSprite": "assets/characters/ilya_speaking.png",
+                    "position": "right",
+                    "role": "guest",
+                    "zoom": 1.2,
+                    "anchor": "top"
+                },
+                {
+                    "sprite": "assets/characters/person.png",
+                    "position": "left"
+                }
+            ],
+            "speaker": "Коллега",
+            "text": "«Да-да, это правда я! Клиент попросил подарочные карты к празднику, мне срочно надо. Спасибо, что перепроверил — а то я сам уже третий раз за неделю такое прошу».\n\nПросьба оказалась настоящей — коллега искренне благодарит.",
+            "next": "lunch_qr"
+        },
+        "giftcards_refuse": {
+            "type": "scene",
+            "characters": [
+                {
+                    "sprite": "assets/characters/person_happy.png",
+                    "position": "center"
+                }
+            ],
+            "speaker": "Рассказчик",
+            "text": "Герой отказывается и идёт к руководителю. Выясняется: коллега действительно просил карты для клиента — но правила требуют подтверждения. Просьба легитимная, просто оформлена рискованно.",
+            "next": "lunch_qr"
+        },
+        "lunch_qr": {
+            "type": "scene",
+            "speaker": "Рассказчик",
+            "text": "Обед в кафе. На столиках висят наклейки с QR-кодами: «Отсканируй — скидка 30% на кофе!» Герой сканирует код камерой телефона.",
+            "next": "tip_qr"
+        },
+        "tip_qr": {
+            "type": "scene",
+            "hint": true,
+            "characters": [
+                {
+                    "sprite": "assets/characters/teacher_speaking.png",
+                    "altSprite": "assets/characters/teacher_calm.png",
+                    "position": "right",
+                    "role": "instructor",
+                    "zoom": 1,
+                    "anchor": "top"
+                },
+                {
+                    "sprite": "assets/characters/person.png",
+                    "position": "left"
+                }
+            ],
+            "speaker": "Инструктор",
+            "text": "QR-коды — новый вектор фишинга. Мошенники клеят свои наклейки поверх настоящих или рассылают «акционные» коды. После сканирования всегда смотри, какой адрес открылся: скидка не должна просить логины, пароли или данные карты.",
+            "next": "choice_qr"
+        },
+        "choice_qr": {
+            "type": "choice",
+            "prompt": "QR-код открыл страницу «Авторизация через Госуслуги — получите скидку». Что делает герой?",
+            "choices": [
+                {
+                    "text": "Вводит данные Госуслуг — скидка же",
+                    "next": "qr_bad",
+                    "score": -25,
+                    "flag": "entered_gosuslugi"
+                },
+                {
+                    "text": "Закрывает страницу — скидка не стоит аккаунта",
+                    "next": "qr_close",
+                    "score": 12,
+                    "flag": "closed_qr"
+                },
+                {
+                    "text": "Скриншотит и отправляет в IT-отдел",
+                    "next": "qr_report",
+                    "score": 15,
+                    "flag": "reported_qr"
+                }
+            ]
+        },
+        "qr_bad": {
+            "type": "scene",
+            "characters": [
+                {
+                    "sprite": "assets/characters/person_sad.png",
+                    "position": "center"
+                }
+            ],
+            "speaker": "Рассказчик",
+            "text": "«Госуслуги» запросили СМС-код. Герой ввёл его — и мошенники получили доступ к аккаунту: персональные данные, документы, а потом и банк. QR-код вёл на фишинговую копию портала.",
+            "next": "afternoon_bank"
+        },
+        "qr_close": {
+            "type": "scene",
+            "characters": [
+                {
+                    "sprite": "assets/characters/person_happy.png",
+                    "position": "center"
+                }
+            ],
+            "speaker": "Рассказчик",
+            "text": "Герой закрывает страницу. Настоящая скидка не требует входа в Госуслуги — только показывает промокод. Наклейка оказалась мошеннической, но герой не попался.",
+            "next": "afternoon_bank"
+        },
+        "qr_report": {
+            "type": "scene",
+            "characters": [
+                {
+                    "sprite": "assets/characters/person_happy.png",
+                    "position": "center"
+                }
+            ],
+            "speaker": "Рассказчик",
+            "text": "IT-отдел подтверждает: QR-код вёл на фишинговую страницу. Администрация кафе сняла наклейку, а сотрудникам объяснили, как проверять такие коды.",
+            "next": "afternoon_bank"
+        },
+        "afternoon_bank": {
+            "type": "scene",
+            "speaker": "Звонок на экране",
+            "text": "Днём раздаётся звонок: «Здравствуйте, это служба безопасности банка. Мы видим подозрительную покупку — фотоаппарат за 45 000 ₽. Подтвердите, что это были вы, назовите код из SMS».\n\nГолос уверенный, знает сумму и товар. Но код из SMS называть нельзя...",
+            "next": "tip_bankcall"
+        },
+        "tip_bankcall": {
+            "type": "scene",
+            "hint": true,
+            "characters": [
+                {
+                    "sprite": "assets/characters/teacher_speaking.png",
+                    "altSprite": "assets/characters/teacher_calm.png",
+                    "position": "right",
+                    "role": "instructor",
+                    "zoom": 1,
+                    "anchor": "top"
+                },
+                {
+                    "sprite": "assets/characters/person.png",
+                    "position": "left"
+                }
+            ],
+            "speaker": "Инструктор",
+            "text": "Социнженерия голосом: мошенники знают детали покупок из утечек и открытых источников. Запомни: НИ ОДИН банк не попросит код из SMS, пароль или CVV — ни при какой операции. Проверка — только через приложение или официальный номер.",
+            "next": "choice_bankcall"
+        },
+        "choice_bankcall": {
+            "type": "choice",
+            "prompt": "Звонящий ждёт код из SMS. Что делает герой?",
+            "choices": [
+                {
+                    "text": "Называет код — покупка же моя",
+                    "next": "bankcall_bad",
+                    "score": -25,
+                    "flag": "gave_code"
+                },
+                {
+                    "text": "Говорит «проверю в приложении» и кладёт трубку",
+                    "next": "bankcall_app",
+                    "score": 15,
+                    "flag": "verified_in_app"
+                },
+                {
+                    "text": "Просит перезвонить на номер с карты",
+                    "next": "bankcall_callback",
+                    "score": 10,
+                    "flag": "called_back"
+                }
+            ]
+        },
+        "bankcall_bad": {
+            "type": "scene",
+            "characters": [
+                {
+                    "sprite": "assets/characters/person_sad.png",
+                    "position": "center"
+                }
+            ],
+            "speaker": "Рассказчик",
+            "text": "Герой назвал код. Через минуту с карты списали 45 000 ₽ — ту самую «покупку». Мошенники просто ждали код, чтобы провести платёж от его имени. Камера так и не была куплена.",
+            "next": "evening_home"
+        },
+        "bankcall_app": {
+            "type": "scene",
+            "characters": [
+                {
+                    "sprite": "assets/characters/person_happy.png",
+                    "position": "center"
+                }
+            ],
+            "speaker": "Рассказчик",
+            "text": "В приложении видно: покупок не было, а звонок — мошенничество. Герой перезвонил в банк по официальному номеру и предупредил о попытке. Код так и не был назван.",
+            "next": "evening_home"
+        },
+        "bankcall_callback": {
+            "type": "scene",
+            "characters": [
+                {
+                    "sprite": "assets/characters/person_happy.png",
+                    "position": "center"
+                }
+            ],
+            "speaker": "Рассказчик",
+            "text": "Герой перезвонил на номер с карты — настоящий банк подтвердил: никаких покупок нет, звонок был мошенническим. Герой в безопасности.",
+            "next": "evening_home"
+        },
+        "evening_home": {
+            "type": "scene",
+            "speaker": "Рассказчик",
+            "text": "Вечер, герой дома. Раздаётся звонок — на экране «Друг».",
+            "next": "friend_1",
+            "background": "assets/backgrounds/morning_without_person.JPG"
+        },
+        "friend_1": {
+            "type": "scene",
+            "characters": [
+                {
+                    "sprite": "assets/characters/ilyas.png",
+                    "altSprite": "assets/characters/ilyas_speaking.png",
+                    "position": "right",
+                    "role": "guest",
+                    "zoom": 1.2,
+                    "anchor": "top",
+                    "altZoom": 1,
+                    "offsetX": 3
+                },
+                {
+                    "sprite": "assets/characters/person.png",
+                    "position": "left"
+                }
+            ],
+            "speaker": "Друг",
+            "text": "«Слушай, выручи! Карта не работает, а завтра аренда. Скинь мне 5 тысяч до вечера, верну в понедельник. Умоляю, ситуация критическая!»",
+            "next": "friend_2"
+        },
+        "friend_2": {
+            "type": "scene",
+            "characters": [
+                {
+                    "sprite": "assets/characters/ilyas.png",
+                    "altSprite": "assets/characters/ilyas_speaking.png",
+                    "position": "right",
+                    "role": "guest",
+                    "zoom": 1.2,
+                    "anchor": "top",
+                    "altZoom": 1,
+                    "offsetX": 3
+                },
+                {
+                    "sprite": "assets/characters/person.png",
+                    "position": "left"
+                }
+            ],
+            "speaker": "Герой",
+            "text": "Срочность, деньги, эмоциональное давление — всё как в учебниках по социнженерии. Но это же его друг с детства... или кто-то с его аккаунта?",
+            "next": "friend_3"
+        },
+        "friend_3": {
+            "type": "scene",
+            "characters": [
+                {
+                    "sprite": "assets/characters/ilyas.png",
+                    "altSprite": "assets/characters/ilyas_speaking.png",
+                    "position": "right",
+                    "role": "guest",
+                    "zoom": 1.2,
+                    "anchor": "top",
+                    "altZoom": 1,
+                    "offsetX": 3
+                },
+                {
+                    "sprite": "assets/characters/person.png",
+                    "position": "left"
+                }
+            ],
+            "speaker": "Друг",
+            "text": "«Да я серьёзно! Не тяни, времени в обрез! И не говори никому, а то стыдно будет!»\n\nГолос взволнованный, торопит. Очень похоже на мошенничество... но очень похоже и на настоящего друга в беде.",
+            "next": "tip_friend"
+        },
+        "tip_friend": {
+            "type": "scene",
+            "hint": true,
+            "characters": [
+                {
+                    "sprite": "assets/characters/teacher_speaking.png",
+                    "altSprite": "assets/characters/teacher_calm.png",
+                    "position": "right",
+                    "role": "instructor",
+                    "zoom": 1,
+                    "anchor": "top"
+                },
+                {
+                    "sprite": "assets/characters/person.png",
+                    "position": "left"
+                }
+            ],
+            "speaker": "Инструктор",
+            "text": "Срочная просьба о деньгах — красный флаг. Но помни: не всякая срочная просьба — мошенничество, и близкие люди тоже могут попасть в беду. Проверка личности не означает недоверие: перезвони на сохранённый номер или задай вопрос, ответ на который знаете только вы двое.",
+            "next": "choice_friend"
+        },
+        "choice_friend": {
+            "type": "choice",
+            "prompt": "Просьба срочная и эмоциональная. Что делает герой?",
+            "choices": [
+                {
+                    "text": "Сразу переводит деньги — это же друг",
+                    "next": "friend_send",
+                    "score": 10,
+                    "flag": "sent_to_friend"
+                },
+                {
+                    "text": "Вешает трубку — пусть сам выкручивается",
+                    "next": "friend_offend",
+                    "score": -5,
+                    "flag": "hung_up_friend"
+                },
+                {
+                    "text": "Перезванивает на сохранённый номер и проверяет",
+                    "next": "friend_verify",
+                    "score": 15,
+                    "flag": "verified_friend"
+                }
+            ]
+        },
+        "friend_send": {
+            "type": "scene",
+            "characters": [
+                {
+                    "sprite": "assets/characters/ilyas.png",
+                    "altSprite": "assets/characters/ilyas_speaking.png",
+                    "position": "right",
+                    "role": "guest",
+                    "zoom": 1.2,
+                    "anchor": "top",
+                    "altZoom": 1,
+                    "offsetX": 3
+                },
+                {
+                    "sprite": "assets/characters/person_happy.png",
+                    "position": "left"
+                }
+            ],
+            "speaker": "Рассказчик",
+            "text": "Герой переводит деньги. На следующий день друг заходит в гости, обнимает: «Ты спас меня!» Просьба оказалась настоящей — друг попал в сложную ситуацию. Но герой повезло: могло быть и иначе.",
+            "next": "sms_return"
+        },
+        "friend_offend": {
+            "type": "scene",
+            "characters": [
+                {
+                    "sprite": "assets/characters/person_sad.png",
+                    "position": "center"
+                }
+            ],
+            "speaker": "Рассказчик",
+            "text": "Герой кладёт трубку. Через час друг перезванивает: «Ты чего? Я же в больнице, мне реально нужны деньги!» Просьба была настоящей — но доверие подорвано. В следующий раз в такой ситуации лучше проверить, а не отмахнуться.",
+            "next": "sms_return"
+        },
+        "friend_verify": {
+            "type": "scene",
+            "characters": [
+                {
+                    "sprite": "assets/characters/ilyas.png",
+                    "altSprite": "assets/characters/ilyas_speaking.png",
+                    "position": "right",
+                    "role": "guest",
+                    "zoom": 1.2,
+                    "anchor": "top",
+                    "altZoom": 1,
+                    "offsetX": 3
+                },
+                {
+                    "sprite": "assets/characters/person_happy.png",
+                    "position": "left"
+                }
+            ],
+            "speaker": "Рассказчик",
+            "text": "Герой перезванивает на сохранённый номер — это действительно друг, голос тот же, детали совпадают. Просьба настоящая: аренда горит, карта правда не работает. Герой переводит деньги и сохраняет и дружбу, и бдительность.",
+            "next": "sms_return"
+        },
+        "sms_return": {
+            "type": "scene",
+            "speaker": "SMS на экране",
+            "text": "Поздно вечером приходит SMS: «Ваш платёж на 45 000 ₽ возвращён. Для зачисления средств на карту перейдите по ссылке: refund-secure-pay.ru и введите данные карты».\n\nГерой как раз собирался покупать камеру — сумма подозрительно совпадает...",
+            "next": "choice_return"
+        },
+        "choice_return": {
+            "type": "choice",
+            "prompt": "SMS обещает возврат крупной суммы. Что делает герой?",
+            "choices": [
+                {
+                    "text": "Переходит по ссылке — деньги же возвращают",
+                    "next": "return_bad",
+                    "score": -20,
+                    "flag": "fell_for_refund"
+                },
+                {
+                    "text": "Проверяет в приложении банка — там всё видно",
+                    "next": "return_app",
+                    "score": 15,
+                    "flag": "checked_app"
+                },
+                {
+                    "text": "Звонит в банк по номеру с карты",
+                    "next": "return_call",
+                    "score": 10,
+                    "flag": "called_bank"
+                }
+            ]
+        },
+        "return_bad": {
+            "type": "scene",
+            "characters": [
+                {
+                    "sprite": "assets/characters/person_sad.png",
+                    "position": "center"
+                }
+            ],
+            "speaker": "Рассказчик",
+            "text": "Сайт выглядит как платёжный сервис. Герой вводит данные — и с карты списывают «комиссию за возврат» 4 500 ₽. Настоящий возврат никогда не требует ввести данные карты по ссылке.",
+            "next": "night_summary"
+        },
+        "return_app": {
+            "type": "scene",
+            "characters": [
+                {
+                    "sprite": "assets/characters/person_happy.png",
+                    "position": "center"
+                }
+            ],
+            "speaker": "Рассказчик",
+            "text": "В приложении банка: никаких платежей и возвратов нет. SMS — классический фишинг, сыгравший на жадности. Герой удаляет сообщение и засыпает спокойно.",
+            "next": "night_summary"
+        },
+        "return_call": {
+            "type": "scene",
+            "characters": [
+                {
+                    "sprite": "assets/characters/person_happy.png",
+                    "position": "center"
+                }
+            ],
+            "speaker": "Рассказчик",
+            "text": "Оператор банка подтверждает: никаких операций не было, SMS — мошенничество. Герой благодарит за бдительность и идёт спать.",
+            "next": "night_summary"
+        },
+        "night_summary": {
+            "type": "scene",
+            "speaker": "Инструктор",
+            "hint": true,
+            "characters": [
+                {
+                    "sprite": "assets/characters/teacher_speaking.png",
+                    "altSprite": "assets/characters/teacher_calm.png",
+                    "position": "right",
+                    "role": "instructor",
+                    "zoom": 1,
+                    "anchor": "top"
+                },
+                {
+                    "sprite": "assets/characters/person.png",
+                    "position": "left"
+                }
+            ],
+            "text": "Итоги дня: слишком низкая цена, «выигрыши», QR-коды, просьбы о кодах и деньгах — всё это проверяется одним правилом: не доверяй, а проверяй. Поиск «сайт + жулики», звонок на сохранённый номер, официальное приложение — три простых инструмента, которые сегодня спасли героя несколько раз.",
+            "next": "end_day"
+        },
+        "end_day": {
+            "type": "end",
+            "result": "auto",
+            "text": "День 2 пройден. Герой научился отличать честную сделку от мошеннической ловушки — и не стал параноиком: проверка ≠ недоверие."
+        }
+    }
+}

@@ -1,0 +1,687 @@
+{
+    "id": "day1",
+    "title": "День 1. Обычный день",
+    "attack": "Смешанные атаки",
+    "startNode": "wake_up",
+    "autoResult": {
+        "good": 60,
+        "neutral": 30
+    },
+    "attacks": [
+        {
+            "name": "SMS от «банка»",
+            "fail": [
+                "fell_for_sms"
+            ],
+            "pass": [
+                "verified_sms",
+                "ignored_sms"
+            ]
+        },
+        {
+            "name": "Фишинговое письмо от «IT»",
+            "fail": [
+                "failed_email_check"
+            ],
+            "pass": [
+                "minigame_passed"
+            ]
+        },
+        {
+            "name": "Ссылка от коллеги в мессенджере",
+            "fail": [
+                "clicked_messenger_link"
+            ],
+            "pass": [
+                "verified_colleague",
+                "questioned_link"
+            ]
+        },
+        {
+            "name": "Звонок «из IT-отдела»",
+            "fail": [
+                "gave_credentials"
+            ],
+            "pass": [
+                "refused_call",
+                "verified_caller"
+            ]
+        },
+        {
+            "name": "SMS о посылке с пошлиной",
+            "fail": [
+                "paid_fake_delivery"
+            ],
+            "pass": [
+                "checked_official_app",
+                "called_official"
+            ]
+        }
+    ],
+    "nodes": {
+        "wake_up": {
+            "type": "scene",
+            "background": "assets/backgrounds/morning_with_person.JPG",
+            "characters": [],
+            "speaker": "Рассказчик",
+            "text": "День 1. Утро. Герой просыпается, берёт телефон — а там уже три непрочитанных уведомления. День только начинается...",
+            "next": "tip_sms"
+        },
+        "tip_sms": {
+            "type": "scene",
+            "hint": true,
+            "characters": [
+                {
+                    "sprite": "assets/characters/teacher_speaking.png",
+                    "altSprite": "assets/characters/teacher_calm.png",
+                    "position": "right",
+                    "role": "instructor",
+                    "zoom": 1,
+                    "anchor": "top"
+                },
+                {
+                    "sprite": "assets/characters/person.png",
+                    "position": "left"
+                }
+            ],
+            "speaker": "Инструктор",
+            "text": "Утром телефон — первая точка атаки. Обращай внимание на SMS со ссылками: банки и службы доставки почти никогда не просят переходить по ссылке из сообщения. Сверяй отправителя и не вводи коды.",
+            "next": "attack_sms",
+            "background": "assets/backgrounds/morning_without_person.JPG"
+        },
+        "attack_sms": {
+            "type": "scene",
+            "speaker": "SMS на экране",
+            "text": "«ВАЖНО! Ваша банковская карта *4521 заблокирована службой безопасности. Для разблокировки перейдите по ссылке: secure-bank-check.ru и введите код из SMS».\n\nОтправитель: BankAlert_Official",
+            "next": "choice_sms"
+        },
+        "choice_sms": {
+            "type": "choice",
+            "prompt": "Что делает герой?",
+            "choices": [
+                {
+                    "text": "Переходит по ссылке и вводит код из SMS",
+                    "next": "sms_bad",
+                    "score": -20,
+                    "flag": "fell_for_sms"
+                },
+                {
+                    "text": "Звонит в банк по номеру с обратной стороны карты",
+                    "next": "sms_call_bank",
+                    "score": 15,
+                    "flag": "verified_sms"
+                },
+                {
+                    "text": "Удаляет SMS и блокирует отправителя",
+                    "next": "sms_delete",
+                    "score": 5,
+                    "flag": "ignored_sms"
+                }
+            ]
+        },
+        "sms_bad": {
+            "type": "scene",
+            "characters": [
+                {
+                    "sprite": "assets/characters/person_sad.png",
+                    "position": "center"
+                }
+            ],
+            "speaker": "Рассказчик",
+            "text": "Сайт выглядит как настоящий банк. Герой вводит код — и деньги начинают списываться. Это был фишинг: «банк» просто хотел код подтверждения.",
+            "next": "commute_office"
+        },
+        "sms_call_bank": {
+            "type": "scene",
+            "characters": [
+                {
+                    "sprite": "assets/characters/person_happy.png",
+                    "position": "center"
+                }
+            ],
+            "speaker": "Рассказчик",
+            "text": "Оператор банка подтверждает: карта не заблокирована, SMS — мошенничество. Герой удаляет сообщение и идёт на работу.",
+            "next": "commute_office"
+        },
+        "sms_delete": {
+            "type": "scene",
+            "characters": [
+                {
+                    "sprite": "assets/characters/person_happy.png",
+                    "position": "center"
+                }
+            ],
+            "speaker": "Рассказчик",
+            "text": "Герой не клюёт на срочность и просто удаляет сообщение. Безопасно, хотя стоило бы ещё и сообщить в банк.",
+            "next": "commute_office"
+        },
+        "commute_office": {
+            "type": "scene",
+            "background": "assets/backgrounds/street.JPG",
+            "characters": [
+                {
+                    "sprite": "assets/characters/person.png",
+                    "position": "center"
+                }
+            ],
+            "speaker": "Рассказчик",
+            "text": "Дорога в офис. Утренний город, люди спешат на работу — идеальное время для атак: все торопятся и не читают внимательно.",
+            "next": "office_morning"
+        },
+        "office_morning": {
+            "type": "scene",
+            "speaker": "Рассказчик",
+            "text": "Утро в офисе. Герой открывает рабочую почту — и сразу видит письмо с тревожной темой.",
+            "next": "colleague_1",
+            "background": "assets/backgrounds/office.JPG"
+        },
+        "colleague_1": {
+            "type": "scene",
+            "characters": [
+                {
+                    "sprite": "assets/characters/ilya.png",
+                    "position": "right",
+                    "role": "guest",
+                    "altSprite": "assets/characters/ilya_speaking.png",
+                    "zoom": 1.2,
+                    "anchor": "top"
+                },
+                {
+                    "sprite": "assets/characters/person.png",
+                    "position": "left"
+                }
+            ],
+            "speaker": "Коллега",
+            "text": "О, привет! Слушай, я сегодня утром тоже получил SMS от «банка» — заблокировали карту, просят перейти по ссылке. Ты тоже?",
+            "next": "colleague_2"
+        },
+        "colleague_2": {
+            "type": "scene",
+            "characters": [
+                {
+                    "sprite": "assets/characters/ilya.png",
+                    "position": "right",
+                    "role": "guest",
+                    "altSprite": "assets/characters/ilya_speaking.png",
+                    "zoom": 1.2,
+                    "anchor": "top"
+                },
+                {
+                    "sprite": "assets/characters/person.png",
+                    "position": "left"
+                }
+            ],
+            "speaker": "Герой",
+            "text": "Мне тоже пришло. Я позвонил в банк по номеру с карты — оказалось, фишинг. Нам всем, видимо, рассылают.",
+            "next": "colleague_3"
+        },
+        "colleague_3": {
+            "type": "scene",
+            "characters": [
+                {
+                    "sprite": "assets/characters/ilya.png",
+                    "position": "right",
+                    "role": "guest",
+                    "altSprite": "assets/characters/ilya_speaking.png",
+                    "zoom": 1.2,
+                    "anchor": "top"
+                },
+                {
+                    "sprite": "assets/characters/person.png",
+                    "position": "left"
+                }
+            ],
+            "speaker": "Коллега",
+            "text": "Ого, а я уже почти перешёл... Ладно, пойду сообщу в IT-отдел, пусть всех предупредят. Кстати, мне ещё письмо пришло «от IT» — тоже фишинг, наверное.",
+            "next": "tip_email"
+        },
+        "tip_email": {
+            "type": "scene",
+            "hint": true,
+            "characters": [
+                {
+                    "sprite": "assets/characters/teacher_speaking.png",
+                    "altSprite": "assets/characters/teacher_calm.png",
+                    "position": "right",
+                    "role": "instructor",
+                    "zoom": 1,
+                    "anchor": "top"
+                },
+                {
+                    "sprite": "assets/characters/person.png",
+                    "position": "left"
+                }
+            ],
+            "speaker": "Инструктор",
+            "text": "Фишинговые письма давят срочностью и пугают последствиями. Смотри не на логотип, а на адрес отправителя и настоящую ссылку (наведи курсор, не кликай). Никогда не вводи пароли и данные карт по ссылкам из почты.",
+            "next": "attack_email"
+        },
+        "attack_email": {
+            "type": "scene",
+            "speaker": "Письмо на экране",
+            "text": "«Срочно! Ваш корпоративный аккаунт будет заблокирован через 2 часа. Подтвердите пароль по ссылке: it-support-verify.com».\n\nОтправитель: IT Support <helpdesk@it-support-verify.com>",
+            "next": "phishing_minigame"
+        },
+        "phishing_minigame": {
+            "type": "minigame",
+            "minigame": "phishing-email",
+            "data": {
+                "title": "Найдите все признаки фишинга в письме",
+                "items": [
+                    {
+                        "id": "sender",
+                        "label": "Подозрительный адрес отправителя (не корпоративный домен)",
+                        "correct": true,
+                        "explain": "Настоящий IT-отдел пишет с внутреннего домена компании"
+                    },
+                    {
+                        "id": "urgency",
+                        "label": "Давление срочностью («через 2 часа»)",
+                        "correct": true,
+                        "explain": "Фишеры торопят, чтобы вы не успели проверить"
+                    },
+                    {
+                        "id": "link",
+                        "label": "Ссылка на внешний сайт для ввода пароля",
+                        "correct": true,
+                        "explain": "Пароль никогда не вводят по ссылке из письма"
+                    },
+                    {
+                        "id": "logo",
+                        "label": "Логотип компании в письме",
+                        "correct": false,
+                        "explain": "Логотип и фирменный стиль легко подделать — они не защита"
+                    },
+                    {
+                        "id": "spell",
+                        "label": "Опечатки и странные формулировки",
+                        "correct": false,
+                        "explain": "В этом письме текст написан грамотно — признак не сработал"
+                    }
+                ]
+            },
+            "score": 25,
+            "flag": "minigame_passed",
+            "onSuccess": "email_report",
+            "onFail": "email_ignore",
+            "failFlag": "failed_email_check"
+        },
+        "email_report": {
+            "type": "scene",
+            "characters": [
+                {
+                    "sprite": "assets/characters/person_happy.png",
+                    "position": "center"
+                }
+            ],
+            "speaker": "Герой",
+            "text": "Герой нажимает «Пожаловаться на фишинг» и пересылает письмо в IT-отдел. Через час приходит ответ: «Спасибо, это была атака на всех сотрудников».",
+            "next": "lunch_messenger"
+        },
+        "email_ignore": {
+            "type": "scene",
+            "characters": [
+                {
+                    "sprite": "assets/characters/person.png",
+                    "position": "center"
+                }
+            ],
+            "speaker": "Рассказчик",
+            "text": "Герой не разобрался в признаках и просто закрыл письмо. К счастью, IT-отдел позже сам прислал предупреждение сотрудникам.",
+            "next": "lunch_messenger"
+        },
+        "lunch_messenger": {
+            "type": "scene",
+            "speaker": "Рассказчик",
+            "text": "Обед. В мессенджере приходит сообщение от коллеги: «Глянь презентацию к встрече, ссылка внутри». Но герой не помнит, чтобы коллега просил что-то такое.",
+            "next": "tip_messenger"
+        },
+        "tip_messenger": {
+            "type": "scene",
+            "hint": true,
+            "characters": [
+                {
+                    "sprite": "assets/characters/teacher_speaking.png",
+                    "altSprite": "assets/characters/teacher_calm.png",
+                    "position": "right",
+                    "role": "instructor",
+                    "zoom": 1,
+                    "anchor": "top"
+                },
+                {
+                    "sprite": "assets/characters/person.png",
+                    "position": "left"
+                }
+            ],
+            "speaker": "Инструктор",
+            "text": "Взломанные аккаунты коллег — частый вектор атак. Если сообщение выглядит нетипично, сверься с человеком по другому каналу: позвони или спроси лично. Никогда не открывай ссылки из «неожиданных» сообщений, даже от знакомых.",
+            "next": "choice_messenger"
+        },
+        "choice_messenger": {
+            "type": "choice",
+            "prompt": "Сообщение от коллеги содержит ссылку. Что делает герой?",
+            "choices": [
+                {
+                    "text": "Открывает ссылку — коллега же свой",
+                    "next": "messenger_bad",
+                    "score": -20,
+                    "flag": "clicked_messenger_link"
+                },
+                {
+                    "text": "Звонит коллеге и уточняет, он ли отправлял ссылку",
+                    "next": "messenger_call",
+                    "score": 15,
+                    "flag": "verified_colleague"
+                },
+                {
+                    "text": "Отвечает «пришли файлом, ссылка подозрительная»",
+                    "next": "messenger_reply",
+                    "score": 8,
+                    "flag": "questioned_link"
+                }
+            ]
+        },
+        "messenger_bad": {
+            "type": "scene",
+            "characters": [
+                {
+                    "sprite": "assets/characters/person_sad.png",
+                    "position": "center"
+                }
+            ],
+            "speaker": "Рассказчик",
+            "text": "По ссылке — фейковая «презентация», которая запрашивает логин от рабочей почты. Аккаунт коллеги был взломан. Вечером компанию взломали через этот вход.",
+            "next": "afternoon_call"
+        },
+        "messenger_call": {
+            "type": "scene",
+            "characters": [
+                {
+                    "sprite": "assets/characters/person_happy.png",
+                    "position": "center"
+                }
+            ],
+            "speaker": "Рассказчик",
+            "text": "Коллега отвечает: «Я ничего не отправлял, мой аккаунт, кажется, взломали». Герой предупредил IT-отдел — учётку заблокировали до того, как ей воспользовались.",
+            "next": "afternoon_call"
+        },
+        "messenger_reply": {
+            "type": "scene",
+            "characters": [
+                {
+                    "sprite": "assets/characters/person_happy.png",
+                    "position": "center"
+                }
+            ],
+            "speaker": "Рассказчик",
+            "text": "Коллега отвечает: «Странно, я не отправлял». Ссылка оказалась фишинговой — хорошо, что герой усомнился.",
+            "next": "afternoon_call"
+        },
+        "afternoon_call": {
+            "type": "scene",
+            "speaker": "Звонок на экране",
+            "text": "В дверь звонят. «Добрый день, это IT-отдел. Мы заметили подозрительную активность в вашей учётной записи. Назовите пароль и код из SMS, чтобы мы могли её проверить».\n\nГолос уверенный, знает имя героя и номер сотрудника.",
+            "next": "tip_call"
+        },
+        "tip_call": {
+            "type": "scene",
+            "hint": true,
+            "characters": [
+                {
+                    "sprite": "assets/characters/teacher_speaking.png",
+                    "altSprite": "assets/characters/teacher_calm.png",
+                    "position": "right",
+                    "role": "instructor",
+                    "zoom": 1,
+                    "anchor": "top"
+                },
+                {
+                    "sprite": "assets/characters/person.png",
+                    "position": "left"
+                }
+            ],
+            "speaker": "Инструктор",
+            "text": "Социнженерия голосом (vishing): звонящий давит срочностью и знает твои данные — их берут из утечек. Настоящие IT-сотрудники НИКОГДА не спрашивают пароль и коды. Проверяй звонящего через официальный канал.",
+            "next": "choice_call"
+        },
+        "choice_call": {
+            "type": "choice",
+            "prompt": "Звонящий ждёт пароль и код. Что отвечает герой?",
+            "choices": [
+                {
+                    "text": "Называет код — ведь он из IT-отдела",
+                    "next": "call_bad",
+                    "score": -25,
+                    "flag": "gave_credentials"
+                },
+                {
+                    "text": "Говорит «перезвоните по официальному номеру с сайта» и вешает трубку",
+                    "next": "call_hangup",
+                    "score": 15,
+                    "flag": "refused_call"
+                },
+                {
+                    "text": "Спрашивает номер и перезванивает на него сам через справочник компании",
+                    "next": "call_verify",
+                    "score": 20,
+                    "flag": "verified_caller"
+                }
+            ]
+        },
+        "call_bad": {
+            "type": "scene",
+            "characters": [
+                {
+                    "sprite": "assets/characters/person_sad.png",
+                    "position": "center"
+                }
+            ],
+            "speaker": "Рассказчик",
+            "text": "Через час учётная запись героя использовали для рассылки фишинга коллегам. Звонок был мошенничеством — «IT-отдел» просто хотел доступ.",
+            "next": "bankcall_scene"
+        },
+        "call_hangup": {
+            "type": "scene",
+            "characters": [
+                {
+                    "sprite": "assets/characters/person_happy.png",
+                    "position": "center"
+                }
+            ],
+            "speaker": "Рассказчик",
+            "text": "Герой отказался и положил трубку. Позже он сам позвонил в IT по номеру из корпоративного справочника — никаких проблем с учёткой не было. Звонок оказался мошенничеством.",
+            "next": "bankcall_scene"
+        },
+        "call_verify": {
+            "type": "scene",
+            "characters": [
+                {
+                    "sprite": "assets/characters/person_happy.png",
+                    "position": "center"
+                }
+            ],
+            "speaker": "Рассказчик",
+            "text": "Герой проверил номер в справочнике и перезвонил — оказалось, звонок был от мошенников, которые уже targeting'овали компанию. IT-отдел взял ситуацию на контроль.",
+            "next": "bankcall_scene"
+        },
+        "evening_delivery": {
+            "type": "scene",
+            "speaker": "Рассказчик",
+            "text": "Вечер, герой дома. Приходит SMS: «Ваша посылка не доставлена. Для получения оплатите пошлину 150 ₽ по ссылке». Герой действительно ждёт посылку с маркетплейса.",
+            "next": "choice_delivery"
+        },
+        "choice_delivery": {
+            "type": "choice",
+            "prompt": "Посылка реально ожидается. Как поступить?",
+            "choices": [
+                {
+                    "text": "Оплачивает пошлину по ссылке — посылка же нужна",
+                    "next": "delivery_bad",
+                    "score": -20,
+                    "flag": "paid_fake_delivery"
+                },
+                {
+                    "text": "Открывает приложение маркетплейса и проверяет статус там",
+                    "next": "delivery_app",
+                    "score": 15,
+                    "flag": "checked_official_app"
+                },
+                {
+                    "text": "Звонит в службу доставки по номеру с официального сайта",
+                    "next": "delivery_call",
+                    "score": 10,
+                    "flag": "called_official"
+                }
+            ]
+        },
+        "delivery_bad": {
+            "type": "scene",
+            "characters": [
+                {
+                    "sprite": "assets/characters/person_sad.png",
+                    "position": "center"
+                }
+            ],
+            "speaker": "Рассказчик",
+            "text": "Деньги списались, а посылка так и не пришла — это был фейк. Мошенники сыграли на желании скорее получить заказ.",
+            "next": "night_summary"
+        },
+        "delivery_app": {
+            "type": "scene",
+            "characters": [
+                {
+                    "sprite": "assets/characters/person_happy.png",
+                    "position": "center"
+                }
+            ],
+            "speaker": "Рассказчик",
+            "text": "В приложении статус: «Посылка в пункте выдачи, пошлина не требуется». SMS был мошенничеством — герой легко его распознал.",
+            "next": "night_summary"
+        },
+        "delivery_call": {
+            "type": "scene",
+            "characters": [
+                {
+                    "sprite": "assets/characters/person_happy.png",
+                    "position": "center"
+                }
+            ],
+            "speaker": "Рассказчик",
+            "text": "Оператор подтверждает: посылка уже в пункте выдачи, никаких пошлин. Герой забирает её на следующий день — и больше не переходит по ссылкам из SMS.",
+            "next": "night_summary"
+        },
+        "night_summary": {
+            "type": "scene",
+            "speaker": "Инструктор",
+            "hint": true,
+            "characters": [
+                {
+                    "sprite": "assets/characters/teacher_speaking.png",
+                    "altSprite": "assets/characters/teacher_calm.png",
+                    "position": "right",
+                    "role": "instructor",
+                    "zoom": 1,
+                    "anchor": "top"
+                },
+                {
+                    "sprite": "assets/characters/person.png",
+                    "position": "left"
+                }
+            ],
+            "text": "День завершён. Запомни главное: проверяй отправителя и ссылки, не верь срочности, не вводи пароли и коды по просьбе из письма или по телефону, а при сомнениях — проверяй по официальному каналу. Социнженеры эксплуатируют спешку и доверие.",
+            "next": "end_day"
+        },
+        "end_day": {
+            "type": "end",
+            "result": "auto",
+            "text": "День 1 пройден. Герой стал чуть бдительнее — и это только начало: впереди новые типы атак."
+        },
+        "bankcall_scene": {
+            "type": "scene",
+            "speaker": "Звонок на экране",
+            "text": "Вечером раздаётся звонок. «Здравствуйте, это служба безопасности банка. Мы видим подозрительную операцию по вашей карте — подтвердите, что она совершена вами».\n\nГолос спокойный, называет последние цифры карты. Звучит очень похоже на мошенников...",
+            "next": "bankcall_tip"
+        },
+        "bankcall_tip": {
+            "type": "scene",
+            "hint": true,
+            "characters": [
+                {
+                    "sprite": "assets/characters/teacher_speaking.png",
+                    "altSprite": "assets/characters/teacher_calm.png",
+                    "position": "right",
+                    "role": "instructor",
+                    "zoom": 1,
+                    "anchor": "top"
+                },
+                {
+                    "sprite": "assets/characters/person.png",
+                    "position": "left"
+                }
+            ],
+            "speaker": "Инструктор",
+            "text": "Внимание: настоящий банк ТОЖЕ может звонить о подозрительных операциях — не все звонки о деньгах мошенники. Но правило железное: ни один банк не спросит код из SMS, пароль или CVV. Подтверждать операции можно только через официальное приложение.",
+            "next": "choice_bankcall"
+        },
+        "choice_bankcall": {
+            "type": "choice",
+            "prompt": "Звонящий ждёт подтверждения операции. Что делает герой?",
+            "choices": [
+                {
+                    "text": "Называет код из SMS — банк же звонит",
+                    "next": "bankcall_trap",
+                    "score": -20,
+                    "flag": "gave_code_to_bank"
+                },
+                {
+                    "text": "Говорит «проверю в приложении» и завершает звонок",
+                    "next": "bankcall_app",
+                    "score": 15,
+                    "flag": "verified_in_app"
+                },
+                {
+                    "text": "Просит перезвонить на номер с карты и проверяет",
+                    "next": "bankcall_callback",
+                    "score": 10,
+                    "flag": "called_back_bank"
+                }
+            ]
+        },
+        "bankcall_trap": {
+            "type": "scene",
+            "characters": [
+                {
+                    "sprite": "assets/characters/person_sad.png",
+                    "position": "center"
+                }
+            ],
+            "speaker": "Рассказчик",
+            "text": "Герой назвал код — а в приложении тут же появилась новая операция. Оказалось, это был тот самый мошенник, который часом раньше звонил «из IT». Даже если звонящий звучит как банк — коды не называют никогда.",
+            "next": "evening_delivery"
+        },
+        "bankcall_app": {
+            "type": "scene",
+            "characters": [
+                {
+                    "sprite": "assets/characters/person_happy.png",
+                    "position": "center"
+                }
+            ],
+            "speaker": "Рассказчик",
+            "text": "Герой открыл приложение банка: операция действительно была, и он подтвердил её сам. Настоящий банк не возражал — главное, код так и не был назван.",
+            "next": "evening_delivery"
+        },
+        "bankcall_callback": {
+            "type": "scene",
+            "characters": [
+                {
+                    "sprite": "assets/characters/person_happy.png",
+                    "position": "center"
+                }
+            ],
+            "speaker": "Рассказчик",
+            "text": "Герой перезвонил на номер с карты — трубку взял настоящий банк. Подозрительная операция оказалась его собственной покупкой, всё в порядке.",
+            "next": "evening_delivery"
+        }
+    }
+}

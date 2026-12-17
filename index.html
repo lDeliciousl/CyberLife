@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CyberLife — Тренажёр социнженерии</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Титульный экран -->
+    <section id="screen-title" class="screen active">
+        <h1>CyberLife</h1>
+        <p class="subtitle">Тренажёр противодействия социальной инженерии</p>
+        <button id="btn-start" class="btn btn-primary">Начать</button>
+        <button id="btn-days" class="btn">Выбор дня</button>
+    </section>
+
+    <!-- Экран выбора дня -->
+    <section id="screen-days" class="screen">
+        <h2>Дни</h2>
+        <div id="days-list" class="days-list"></div>
+        <button class="btn btn-back" data-screen="screen-title">Назад</button>
+    </section>
+
+    <!-- Игровой экран: сцена визуальной новеллы -->
+    <section id="screen-game" class="screen">
+        <div id="vn-stage" class="vn-stage">
+            <div id="vn-background" class="vn-background"></div>
+            <div id="vn-characters" class="vn-characters"></div>
+            <div id="vn-minigame" class="vn-minigame hidden"></div>
+            <div id="vn-dialogue" class="vn-dialogue hidden">
+                <div id="vn-speaker" class="vn-speaker"></div>
+                <div id="vn-text" class="vn-text"></div>
+                <div class="vn-hint">Нажмите, чтобы продолжить ▾</div>
+            </div>
+            <div id="vn-choices" class="vn-choices hidden"></div>
+        </div>
+        <div class="hud">
+            <span id="hud-day"></span>
+            <span id="hud-score"></span>
+            <button id="btn-quit" class="btn btn-small">Выйти</button>
+        </div>
+    </section>
+
+
+
+    <!-- Статистика по атакам в конце дня -->
+    <div id="stats-overlay" class="hidden">
+        <div class="stats-panel">
+            <h2 id="stats-title">Итоги дня</h2>
+            <div id="stats-score"></div>
+            <ul id="stats-list"></ul>
+            <button id="stats-close" class="btn btn-primary">Понятно</button>
+        </div>
+    </div>
+
+    <script src="js/engine.js"></script>
+    <script src="js/minigames/index.js"></script>
+    <script src="js/minigames/phishing-email.js"></script>
+    <script src="js/minigames/search-check.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
