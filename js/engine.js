@@ -91,7 +91,7 @@ const VN = (() => {
         } else if (!n.hint) {
             const guests = el.characters.querySelectorAll('img[data-role]:not([data-role=""])');
             if (guests.length) {
-                guests.forEach(i => i.remove());
+                guests.forEach(exitCharacter);
                 el.characters.querySelectorAll('.vn-character')
                     .forEach(i => i.dataset.pos = 'center');
             }
@@ -105,22 +105,44 @@ const VN = (() => {
         }
     }
 
+    function exitCharacter(img) {
+        if (img.dataset.exiting) return;
+        img.dataset.exiting = '1';
+        img.style.opacity = '0';
+        img.style.transform = 'translateX(-50%) translateY(40px)';
+        img._exitTimer = setTimeout(() => img.remove(), 450);
+    }
+
+    function enterCharacter(img) {
+        img.style.opacity = '0';
+        img.style.transform = 'translateX(-50%) translateY(40px)';
+        void img.offsetHeight; // форсируем reflow, чтобы transition сработал
+        img.style.opacity = '';
+        img.style.transform = '';
+    }
+
     function renderCharacters(chars) {
         // Удаляем только тех, кого нет в новом составе — остальные не пересоздаём,
         // чтобы картинки не мигали при смене сцен
         const wanted = new Set(chars.map(c => c.sprite));
         [...el.characters.children].forEach(img => {
-            if (!wanted.has(img.dataset.sprite)) img.remove();
+            if (!wanted.has(img.dataset.sprite)) exitCharacter(img);
         });
 
         for (const c of chars) {
             let img = el.characters.querySelector(`img[data-sprite="${c.sprite}"]`);
-            if (!img) {
+            const isNew = !img;
+            if (isNew) {
                 img = document.createElement('img');
                 img.className = 'vn-character';
                 img.dataset.sprite = c.sprite;
                 img.onerror = () => { img.style.display = 'none'; };
                 el.characters.appendChild(img);
+            } else if (img._exitTimer) {
+                // персонаж «ушёл», но снова нужен — отменяем выход
+                clearTimeout(img._exitTimer);
+                img._exitTimer = null;
+                delete img.dataset.exiting;
             }
             img.src = c.sprite;
             img.dataset.pos = c.position || 'center';
@@ -134,6 +156,8 @@ const VN = (() => {
                 ? `calc(${({ left: 25, center: 50, right: 75 })[c.position || 'center']}% + ${c.offsetX}%)`
                 : '';
             img.style.opacity = c.hidden ? '0' : '';
+            img.style.transform = '';
+            if (isNew && !c.hidden) enterCharacter(img);
             el.characters.appendChild(img); // порядок как в массиве characters
         }
     }
