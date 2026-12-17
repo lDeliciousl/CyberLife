@@ -79,8 +79,8 @@
             "hint": true,
             "characters": [
                 {
-                    "sprite": "assets/characters/teacher_speaking.png",
-                    "altSprite": "assets/characters/teacher_calm.png",
+                    "sprite": "assets/characters/teacher_dog_speaking.png",
+                    "altSprite": "assets/characters/teacher_dog_calm.png",
                     "position": "right",
                     "role": "instructor",
                     "zoom": 1,
@@ -306,8 +306,8 @@
             "hint": true,
             "characters": [
                 {
-                    "sprite": "assets/characters/teacher_speaking.png",
-                    "altSprite": "assets/characters/teacher_calm.png",
+                    "sprite": "assets/characters/teacher_dog_speaking.png",
+                    "altSprite": "assets/characters/teacher_dog_calm.png",
                     "position": "right",
                     "role": "instructor",
                     "zoom": 1,
@@ -401,8 +401,8 @@
             "hint": true,
             "characters": [
                 {
-                    "sprite": "assets/characters/teacher_speaking.png",
-                    "altSprite": "assets/characters/teacher_calm.png",
+                    "sprite": "assets/characters/teacher_dog_speaking.png",
+                    "altSprite": "assets/characters/teacher_dog_calm.png",
                     "position": "right",
                     "role": "instructor",
                     "zoom": 1,
@@ -488,8 +488,8 @@
             "hint": true,
             "characters": [
                 {
-                    "sprite": "assets/characters/teacher_speaking.png",
-                    "altSprite": "assets/characters/teacher_calm.png",
+                    "sprite": "assets/characters/teacher_dog_speaking.png",
+                    "altSprite": "assets/characters/teacher_dog_calm.png",
                     "position": "right",
                     "role": "instructor",
                     "zoom": 1,
@@ -642,8 +642,8 @@
             "hint": true,
             "characters": [
                 {
-                    "sprite": "assets/characters/teacher_speaking.png",
-                    "altSprite": "assets/characters/teacher_calm.png",
+                    "sprite": "assets/characters/teacher_dog_speaking.png",
+                    "altSprite": "assets/characters/teacher_dog_calm.png",
                     "position": "right",
                     "role": "instructor",
                     "zoom": 1,
@@ -810,8 +810,8 @@
             "hint": true,
             "characters": [
                 {
-                    "sprite": "assets/characters/teacher_speaking.png",
-                    "altSprite": "assets/characters/teacher_calm.png",
+                    "sprite": "assets/characters/teacher_dog_speaking.png",
+                    "altSprite": "assets/characters/teacher_dog_calm.png",
                     "position": "right",
                     "role": "instructor",
                     "zoom": 1,
