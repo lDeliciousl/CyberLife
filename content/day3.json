@@ -80,13 +80,13 @@
             "next": "tip_deepfake",
             "characters": [
                 {
-                    "sprite": "assets/characters/rusik.png",
-                    "altSprite": "assets/characters/rusik_speaking.png",
+                    "sprite": "assets/characters/rusik_damage.png",
                     "position": "center",
                     "zoom": 1.2,
                     "anchor": "top"
                 }
-            ]
+            ],
+            "background": "assets/backgrounds/car_crash.png"
         },
         "tip_deepfake": {
             "type": "scene",
@@ -107,7 +107,8 @@
             ],
             "speaker": "Инструктор",
             "text": "Это классический скам с дипфейком: лицо и голос «близкого» сгенерированы нейросетью по открытым видео. Видео и голос — НЕ доказательство. Проверка только по независимому каналу: перезвони на номер, который сохранён у тебя, а не тот, откуда пришёл звонок. И задавай вопрос, ответ на который мошенник не знает.",
-            "next": "choice_deepfake"
+            "next": "choice_deepfake",
+            "background": "assets/backgrounds/morning_without_person.JPG"
         },
         "choice_deepfake": {
             "type": "choice",
