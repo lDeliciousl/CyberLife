@@ -29,6 +29,16 @@
             ]
         },
         {
+            "name": "«Помощь» от Вовы",
+            "fail": [
+                "gave_login_to_vova"
+            ],
+            "pass": [
+                "refused_vova",
+                "reported_vova_to_it"
+            ]
+        },
+        {
             "name": "Фейковая анкета от HR",
             "fail": [
                 "filled_hr_form"
@@ -47,11 +57,36 @@
             "next": "video_fake",
             "background": "assets/backgrounds/morning_without_person.JPG"
         },
+        "rusik_call": {
+            "type": "scene",
+            "characters": [
+                {
+                    "sprite": "assets/characters/rusik.png",
+                    "altSprite": "assets/characters/rusik_speaking.png",
+                    "position": "center",
+                    "zoom": 1.2,
+                    "anchor": "top"
+                }
+            ],
+            "speaker": "Видеозвонок — Русик",
+            "text": "Днём Русик звонит по видео — обычный разговор: «Слушай, на выходных не хочешь в гости? Мама печенье печёт». Никаких «травм» и просьб — просто близкий друг. Герой улыбается и откладывает телефон.",
+            "next": "video_fake",
+            "background": "assets/backgrounds/morning_without_person.JPG"
+        },
         "video_fake": {
             "type": "scene",
-            "speaker": "Видеозвонок — «Ильяс»",
+            "speaker": "Видеозвонок — «Русик»",
             "text": "«Брат, я попал в аварию... меня сбила машина, я в больнице, врач говорит — нужна операция срочно!»\n\nГолос дрожит, на лице — «травмы». «Переведи 50 тысяч на карту, вот номер. Не говори никому — родители не переживут». Номер, с которого звонят, незнакомый.",
-            "next": "tip_deepfake"
+            "next": "tip_deepfake",
+            "characters": [
+                {
+                    "sprite": "assets/characters/rusik.png",
+                    "altSprite": "assets/characters/rusik_speaking.png",
+                    "position": "center",
+                    "zoom": 1.2,
+                    "anchor": "top"
+                }
+            ]
         },
         "tip_deepfake": {
             "type": "scene",
@@ -107,15 +142,15 @@
                 }
             ],
             "speaker": "Рассказчик",
-            "text": "Герой переводит 50 000 ₽. «Ильяс» благодарит и исчезает. Через час звонит НАСТОЯЩИЙ Ильяс — целый и невредимый: «Брат, ты чего? Я дома сижу». Его лицо и голос использовали для дипфейка — и украли деньги.",
+            "text": "Герой переводит 50 000 ₽. «Русик» благодарит и исчезает. Через час звонит НАСТОЯЩИЙ Русик — целый и невредимый: «Брат, ты чего? Я дома сижу». Его лицо и голос использовали для дипфейка — и украли деньги.",
             "next": "sms_hack"
         },
         "call_verify": {
             "type": "scene",
             "characters": [
                 {
-                    "sprite": "assets/characters/relative.png",
-                    "altSprite": "assets/characters/relative_speaking.png",
+                    "sprite": "assets/characters/rusik.png",
+                    "altSprite": "assets/characters/rusik_speaking.png",
                     "position": "right",
                     "role": "guest",
                     "zoom": 1.2,
@@ -126,8 +161,8 @@
                     "position": "left"
                 }
             ],
-            "speaker": "Ильяс",
-            "text": "Герой перезванивает на сохранённый номер. Ильяс отвечает сразу: «Я дома, только с работы пришёл. Ты чего звонишь?»\n\nНикакой аварии не было. Незнакомый номер + идеальная копия лица и голоса = дипфейк. Мошенники даже не ждали перевода — «пробный» звонок.",
+            "speaker": "Русик",
+            "text": "Герой перезванивает на сохранённый номер. Русик отвечает сразу: «Я дома, только с работы пришёл. Ты чего звонишь?»\n\nНикакой аварии не было. Незнакомый номер + идеальная копия лица и голоса = дипфейк. Мошенники даже не ждали перевода — «пробный» звонок.",
             "next": "sms_hack"
         },
         "secret_question": {
@@ -203,7 +238,7 @@
             ],
             "speaker": "Рассказчик",
             "text": "Сайт выглядит как страница входа. Герой вводит данные — и передаёт мошенникам логин, пароль и доступ к аккаунту. Взлом аккаунта был не нужен: герой сам его «подтвердил».",
-            "next": "hr_email"
+            "next": "vova_meet"
         },
         "hack_app": {
             "type": "scene",
@@ -215,7 +250,7 @@
             ],
             "speaker": "Рассказчик",
             "text": "В официальном приложении: аккаунт активен, никаких взломов и блокировок. SMS — обычный фишинг на страхе. Герой удаляет сообщение и меняет пароль на всякий случай.",
-            "next": "hr_email"
+            "next": "vova_meet"
         },
         "hack_call": {
             "type": "scene",
@@ -227,6 +262,108 @@
             ],
             "speaker": "Рассказчик",
             "text": "Оператор подтверждает: аккаунт в порядке, никаких инцидентов. Номер с карты на обратной стороне — единственный «официальный» канал, которому можно верить. SMS удалено.",
+            "next": "vova_meet"
+        },
+        "vova_meet": {
+            "type": "scene",
+            "background": "assets/backgrounds/office.JPG",
+            "characters": [
+                {
+                    "sprite": "assets/characters/vova.png",
+                    "altSprite": "assets/characters/vova_speaking.png",
+                    "position": "right",
+                    "role": "guest",
+                    "zoom": 1.2,
+                    "anchor": "top"
+                },
+                {
+                    "sprite": "assets/characters/person.png",
+                    "position": "left"
+                }
+            ],
+            "speaker": "Вова",
+            "text": "На следующий день в офисе к герою подходит Вова — подрядчик из другой компании, с которым они пару раз пересекались. «Слушай, выручай!» — он уверенно направляется к столу.",
+            "next": "tip_vova"
+        },
+        "tip_vova": {
+            "type": "scene",
+            "hint": true,
+            "characters": [
+                {
+                    "sprite": "assets/characters/teacher_speaking.png",
+                    "altSprite": "assets/characters/teacher_calm.png",
+                    "position": "right",
+                    "role": "instructor",
+                    "zoom": 1,
+                    "anchor": "top"
+                },
+                {
+                    "sprite": "assets/characters/person.png",
+                    "position": "left"
+                }
+            ],
+            "speaker": "Инструктор",
+            "text": "Вова — не сотрудник, а подрядчик, и доступа к внутренним системам у него быть не должно. «Начальник велел», «все уже сделали», «срочно» — три кита давления. Пароль — это ключ от офиса: его не передают живому человеку по его просьбе. Просьба → проверка по официальному каналу.",
+            "next": "choice_vova"
+        },
+        "choice_vova": {
+            "type": "choice",
+            "prompt": "Вова просит ввести рабочий логин и пароль «для отчёта», ссылаясь на начальника. Что делает герой?",
+            "choices": [
+                {
+                    "text": "Вводит данные — Вова же не обманет",
+                    "next": "vova_bad",
+                    "score": -25,
+                    "flag": "gave_login_to_vova"
+                },
+                {
+                    "text": "Отказывает и предлагает оформить запрос через IT",
+                    "next": "vova_refuse",
+                    "score": 12,
+                    "flag": "refused_vova"
+                },
+                {
+                    "text": "Перезванивает руководителю — проверяет, «велел» ли начальник",
+                    "next": "vova_verify",
+                    "score": 15,
+                    "flag": "reported_vova_to_it"
+                }
+            ]
+        },
+        "vova_bad": {
+            "type": "scene",
+            "characters": [
+                {
+                    "sprite": "assets/characters/person_sad.png",
+                    "position": "center"
+                }
+            ],
+            "speaker": "Рассказчик",
+            "text": "Герой вводит логин и пароль. Вова благодарит и уходит. Через день с аккаунта героя коллегам рассылаются письма «от его имени» — Вова оказался мошенником, собиравшим доступы под видом «помощи».",
+            "next": "hr_email"
+        },
+        "vova_refuse": {
+            "type": "scene",
+            "characters": [
+                {
+                    "sprite": "assets/characters/person_happy.png",
+                    "position": "center"
+                }
+            ],
+            "speaker": "Рассказчик",
+            "text": "Герой отказывает: «Оформи запрос через IT — я не могу передавать пароли». Вова пожимает плечами и уходит ни с чем. Простое правило безопасности сработало.",
+            "next": "hr_email"
+        },
+        "vova_verify": {
+            "type": "scene",
+            "characters": [
+                {
+                    "sprite": "assets/characters/person_happy.png",
+                    "position": "center"
+                }
+            ],
+            "speaker": "Рассказчик",
+            "text": "Руководитель подтверждает: Вова не уполномочен запрашивать доступы, а «начальник велел» — выдумка. IT блокирует его учётку подрядчика до выяснения. Давление авторитетом не прошло.",
             "next": "hr_email"
         },
         "hr_email": {
@@ -298,16 +435,25 @@
         },
         "friend_real_call": {
             "type": "scene",
-            "speaker": "Видеозвонок — Ильяс",
-            "text": "Вечером Ильяс сам звонит по видео — обычный разговор, без «травм» и просьб. «Слушай, а тебе сегодня никто не звонил „из больницы“?» — Герой рассказывает про дипфейк. Ильяс смеётся: «Ха, классика! Запомни: если я реально попаду в аварию — продиктую кодовое слово, которое знают только мы».",
-            "next": "friend_real_2"
+            "speaker": "Видеозвонок — Русик",
+            "text": "Вечером Русик сам звонит по видео — обычный разговор, без «травм» и просьб. «Слушай, а тебе сегодня никто не звонил „из больницы“?» — Герой рассказывает про дипфейк. Русик смеётся: «Ха, классика! Запомни: если я реально попаду в аварию — продиктую кодовое слово, которое знают только мы».",
+            "next": "friend_real_2",
+            "characters": [
+                {
+                    "sprite": "assets/characters/rusik.png",
+                    "altSprite": "assets/characters/rusik_speaking.png",
+                    "position": "center",
+                    "zoom": 1.2,
+                    "anchor": "top"
+                }
+            ]
         },
         "friend_real_2": {
             "type": "scene",
             "characters": [
                 {
-                    "sprite": "assets/characters/relative.png",
-                    "altSprite": "assets/characters/relative_speaking.png",
+                    "sprite": "assets/characters/rusik.png",
+                    "altSprite": "assets/characters/rusik_speaking.png",
                     "position": "right",
                     "role": "guest",
                     "zoom": 1.2,
@@ -318,7 +464,7 @@
                     "position": "left"
                 }
             ],
-            "speaker": "Ильяс",
+            "speaker": "Русик",
             "text": "«И ещё: номер, с которого мне „звонили“, был не мой — я вообще не звонил. Мошенники взяли мой номер из открытых данных. Держи мой контакт — если что, проверяй всегда по нему, а не по входящему».\n\nНастоящий друг и фейковый «друг» — одна и та же проверка: независимый канал связи.",
             "next": "night_summary"
         },
