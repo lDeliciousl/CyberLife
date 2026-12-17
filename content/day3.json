@@ -80,7 +80,7 @@
             "next": "tip_deepfake",
             "characters": [
                 {
-                    "sprite": "assets/characters/rusik_damage.png",
+                    "sprite": "assets/characters/rusik_damage_speaking.png",
                     "position": "center",
                     "zoom": 1.2,
                     "anchor": "top"
