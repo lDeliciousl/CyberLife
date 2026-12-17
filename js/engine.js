@@ -41,6 +41,9 @@
  */
 const VN = (() => {
     const state = { score: 0, flags: {}, day: null, nodeId: null };
+    // версия ассетов = время загрузки страницы: картинки не кэшируются между сессиями
+    const ASSET_V = Date.now();
+    const asset = u => (u && !u.startsWith('data:')) ? `${u}?v=${ASSET_V}` : u;
 
     const el = {
         stage: document.getElementById('vn-stage'),
@@ -84,7 +87,7 @@ const VN = (() => {
     function renderScene(n) {
         if (n.background !== undefined) {
             el.background.style.backgroundImage = n.background
-                ? `url('${n.background}')` : 'none';
+                ? `url('${asset(n.background)}')` : 'none';
         }
         if (n.characters) {
             renderCharacters(n.characters);
@@ -183,7 +186,7 @@ const VN = (() => {
                 img._exitTimer = null;
                 delete img.dataset.exiting;
             }
-            img.src = c.sprite;
+            img.src = asset(c.sprite);
             img.dataset.pos = c.position || 'center';
             img.dataset.alt = c.altSprite || '';
             img.dataset.altzoom = c.altZoom || '';
@@ -218,7 +221,7 @@ const VN = (() => {
         altImgs.forEach(i => {
             i.dataset.base = i.src;
             i.dataset.baseHeight = i.style.height;
-            i.src = i.dataset.alt;
+            i.src = asset(i.dataset.alt);
             if (i.dataset.altzoom) {
                 i.style.height = `${82 * parseFloat(i.dataset.altzoom)}%`;
             }
