@@ -260,13 +260,6 @@ const VN = (() => {
         el.choices.classList.remove('hidden');
         el.choices.innerHTML = '';
 
-        if (n.prompt) {
-            const p = document.createElement('div');
-            p.className = 'vn-speaker';
-            p.textContent = n.prompt;
-            el.choices.appendChild(p);
-        }
-
         for (const c of n.choices) {
             const btn = document.createElement('button');
             btn.className = 'vn-choice';
