@@ -35,7 +35,7 @@ async function init() {
         card.innerHTML = `<span>${d.title}</span><span class="attack-tag">${d.attack}</span>`;
         card.onclick = () => startDay(d.id);
         dayCards[d.id] = card;
-        if (localStorage.getItem(`cyberlife:${d.id}`)) markDayCompleted(d.id);
+        if (localStorage.getItem(`cybertrainer:${d.id}`)) markDayCompleted(d.id);
         list.appendChild(card);
     });
 
@@ -110,7 +110,7 @@ async function startDay(dayId) {
 
     VN.onEnd = async ({ result, score, flags, day, finalText }) => {
         // локальное сохранение
-        localStorage.setItem(`cyberlife:${dayId}`, JSON.stringify({ result, score, flags }));
+        localStorage.setItem(`cybertrainer:${dayId}`, JSON.stringify({ result, score, flags }));
         markDayCompleted(dayId);
         // серверный прогресс
         try {
